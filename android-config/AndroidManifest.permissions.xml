@@ -1,0 +1,24 @@
+<!-- Add these permissions inside <manifest> in android/app/src/main/AndroidManifest.xml -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+<!-- Audio & storage access for Android 7/8 (AC8227L) through Android 14+ -->
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+<uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+<!-- Bluetooth permissions for ELM327 OBD2 -->
+<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+<!-- Recommended <application> attributes in AndroidManifest.xml:
+     android:usesCleartextTraffic="true"
+     android:hardwareAccelerated="true"
+-->
+
+<!-- Recommended <activity> attributes for car head unit (landscape + keep screen awake):
+     android:screenOrientation="sensorLandscape"
+-->

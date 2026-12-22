@@ -1,0 +1,82 @@
+name: Build Android APK (CarDiag OBD)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build offline web bundle
+        run: npm run build
+
+      - name: Generate Android project with Capacitor
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Configure landscape orientation and AC8227L compatibility
+        run: |
+          # Enable armeabi-v7a + arm64-v8a so APK installs on both 32-bit AC8227L and modern phones
+          sed -i 's/minSdkVersion.*/minSdkVersion = 24/' android/variables.gradle || true
+          # Lock landscape mode for car head unit & allow mixed content
+          python3 - <<'PY'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          with open(p, 'r', encoding='utf-8') as f:
+              txt = f.read()
+          if 'ACCESS_FINE_LOCATION' not in txt:
+              perms = '''    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+              <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+              <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+              <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+              <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+              <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+          '''
+              txt = txt.replace('<uses-permission android:name="android.permission.INTERNET" />',
+                                '<uses-permission android:name="android.permission.INTERNET" />\n' + perms)
+          if 'android:usesCleartextTraffic' not in txt:
+              txt = txt.replace('<application', '<application android:usesCleartextTraffic="true"', 1)
+          if 'android:screenOrientation' not in txt:
+              txt = txt.replace('android:launchMode=', 'android:screenOrientation="sensorLandscape"\n            android:launchMode=', 1)
+          with open(p, 'w', encoding='utf-8') as f:
+              f.write(txt)
+          PY
+
+      - name: Build Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarDiag-OBD-AC8227L-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

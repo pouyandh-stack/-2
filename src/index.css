@@ -1,0 +1,1450 @@
+/* CarDiag OBD - Classic Head-Unit Compatible Stylesheet
+ * Deliberately avoids Tailwind v4 / @layer / oklch() / color-mix() / dvh / aspect-ratio
+ * so older Android System WebView (e.g. MediaTek AC8227L) renders identically to modern phones.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #070c12;
+  color: #f1f5f9;
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  direction: rtl;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100%;
+  width: 100%;
+  background-color: #070c12;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: "Consolas", "Menlo", "Courier New", monospace;
+}
+
+/* App Shell */
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #070c12;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Navigation Bar (Single Row, RTL) */
+.topbar {
+  width: 100%;
+  height: 54px;
+  background-color: #0b121b;
+  border-bottom: 1px solid #1c2633;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+  margin-left: 18px;
+}
+
+.brand-title-accent {
+  color: #f97316;
+  font-family: "Consolas", "Menlo", Arial, sans-serif;
+  font-size: 16px;
+  margin-right: 4px;
+}
+
+.nav-scroll {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-bottom: 3px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-tab:hover {
+  color: #e2e8f0;
+}
+
+.nav-tab.active {
+  color: #f97316;
+  border-bottom-color: #f97316;
+}
+
+.nav-connect-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.conn-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-left: 6px;
+  background-color: #64748b;
+}
+
+.conn-dot.live {
+  background-color: #10b981;
+}
+
+.conn-dot.sim {
+  background-color: #f97316;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 14px 76px 14px;
+}
+
+/* Alert Banner (Active DTC / Threshold) */
+.alert-banner {
+  background-color: #2b1114;
+  border: 1px solid #7f1d1d;
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.alert-banner-text {
+  color: #fca5a5;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.alert-banner-btn {
+  background-color: #7f1d1d;
+  color: #fef2f2;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+/* Dashboard Control Toolbar */
+.toolbar-panel {
+  background-color: #0d1520;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: -4px;
+}
+
+.toolbar-row + .toolbar-row {
+  margin-top: 8px;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 13px;
+  margin: 4px;
+  border-radius: 10px;
+  background-color: #16202e;
+  border: 1px solid #263447;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  background-color: #1e2c3e;
+  border-color: #33465f;
+}
+
+.ctrl-btn.icon-only {
+  width: 38px;
+  padding: 0;
+}
+
+.ctrl-btn.recording {
+  background-color: #3b1219;
+  border-color: #b91c1c;
+  color: #fca5a5;
+}
+
+.ctrl-btn.paused {
+  background-color: #3b2a0e;
+  border-color: #d97706;
+  color: #fcd34d;
+}
+
+.ctrl-btn.voice-on {
+  background-color: #0b3328;
+  border-color: #10b981;
+  color: #34d399;
+}
+
+.ctrl-btn.fault-test {
+  background-color: #241014;
+  border-color: #991b1b;
+  color: #f87171;
+}
+
+.ctrl-btn.fault-test.active {
+  background-color: #7f1d1d;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.ctrl-btn.primary {
+  background-color: #f97316;
+  border-color: #f97316;
+  color: #0b121b;
+  font-weight: 700;
+}
+
+.ctrl-btn.primary:hover {
+  background-color: #fb923c;
+}
+
+.ctrl-btn.danger {
+  background-color: #7f1d1d;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.ctrl-btn.success {
+  background-color: #065f46;
+  border-color: #10b981;
+  color: #ecfdf5;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+}
+
+.rec-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  background-color: transparent;
+  margin-left: 7px;
+  flex-shrink: 0;
+}
+
+.rec-dot.active {
+  background-color: #ef4444;
+}
+
+/* Driving Mode Segmented Control */
+.mode-strip {
+  display: inline-flex;
+  align-items: center;
+  background-color: #111a26;
+  border: 1px solid #223042;
+  border-radius: 10px;
+  padding: 3px;
+  margin: 4px;
+}
+
+.mode-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn:hover {
+  color: #e2e8f0;
+}
+
+.mode-btn.active {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+/* Mini Equalizer Pill (Matching screenshot) */
+.mini-player {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  margin: 4px;
+  border-radius: 19px;
+  background-color: #141c27;
+  border: 1px solid #6a3d1e;
+  color: #f8fafc;
+  max-width: 240px;
+  cursor: pointer;
+}
+
+.mini-track-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f8e5d0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+  padding: 2px 10px;
+  border: 1px solid #a855f7;
+  border-radius: 12px;
+  margin-left: 10px;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.eq-bar {
+  width: 3px;
+  height: 14px;
+  margin: 0 1.5px;
+  border-radius: 2px;
+  transform-origin: bottom center;
+  transition: transform 0.2s ease;
+}
+
+@keyframes eqBounce {
+  0% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0.35); }
+}
+
+.eq-bar.playing {
+  animation-name: eqBounce;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.eq-bar.paused {
+  transform: scaleY(0.28);
+}
+
+/* Gauge Grids - Landscape Car Head Unit First! */
+.section-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 2px 8px 2px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.section-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.gauge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -6px;
+}
+
+.gauge-cell {
+  width: 25%;
+  padding: 6px;
+}
+
+/* Analog Gauge Card */
+.gauge-card {
+  background-color: #0e1621;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 12px 10px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+
+.gauge-card.warn {
+  border-color: #d97706;
+}
+
+.gauge-card.crit {
+  border-color: #dc2626;
+  background-color: #1c1014;
+}
+
+.gauge-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  padding: 0 4px;
+}
+
+.gauge-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gauge-pid {
+  font-size: 11px;
+  color: #94a3b8;
+  font-family: "Consolas", "Menlo", monospace;
+  white-space: nowrap;
+  margin-right: 6px;
+}
+
+.gauge-dial-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 196px;
+  margin: 0 auto;
+}
+
+.gauge-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gauge-readout {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.gauge-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.05;
+  font-family: "Consolas", "Menlo", "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.gauge-unit {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+  font-family: "Consolas", "Menlo", Arial, sans-serif;
+}
+
+.gauge-sub-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+  padding: 0 4px;
+}
+
+/* Digital Gauge Cards (4-up row) */
+.digital-cell {
+  width: 25%;
+  padding: 6px;
+}
+
+.digital-card {
+  background-color: #0e1621;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 12px 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.digital-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.digital-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.digital-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  direction: ltr;
+  margin-bottom: 8px;
+}
+
+.digital-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-family: "Consolas", "Menlo", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.digital-unit {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-left: 6px;
+}
+
+.bar-track {
+  width: 100%;
+  height: 7px;
+  background-color: #1c2633;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.25s linear;
+}
+
+.digital-foot {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Generic Panels & Cards */
+.panel {
+  background-color: #0e1621;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.panel-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 2px 0 0 0;
+}
+
+/* Two-Column Split Layout */
+.split-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -6px;
+}
+
+.split-col-8 {
+  width: 66.666%;
+  padding: 6px;
+}
+
+.split-col-4 {
+  width: 33.333%;
+  padding: 6px;
+}
+
+.split-col-6 {
+  width: 50%;
+  padding: 6px;
+}
+
+/* Form Controls */
+.text-input,
+.select-input {
+  height: 38px;
+  background-color: #08101a;
+  border: 1px solid #263447;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #f1f5f9;
+  font-size: 13px;
+  width: 100%;
+}
+
+.text-input::placeholder {
+  color: #64748b;
+}
+
+.range-input {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #f97316;
+}
+
+/* Tables (Sensors, Reports, DTC) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+.data-table th {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 9px 10px;
+  border-bottom: 1px solid #1e293b;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #16202e;
+  font-size: 13px;
+  color: #e2e8f0;
+  vertical-align: middle;
+}
+
+.data-table tr:hover td {
+  background-color: #131d2b;
+}
+
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Status Text Labels (Never color-only!) */
+.status-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-ok { color: #34d399; }
+.status-warn { color: #fbbf24; }
+.status-crit { color: #f87171; }
+.status-muted { color: #94a3b8; }
+
+/* Map Viewport */
+.map-box {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  background-color: #0b131e;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.map-tile-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.map-tile {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  pointer-events: none;
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(1.06);
+}
+
+.map-overlay-top {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.map-hud-chip {
+  background-color: rgba(8, 14, 22, 0.9);
+  border: 1px solid #263447;
+  border-radius: 8px;
+  padding: 6px 10px;
+  pointer-events: auto;
+  font-size: 12px;
+  color: #f1f5f9;
+}
+
+.map-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  z-index: 6;
+}
+
+.map-ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: rgba(14, 22, 33, 0.94);
+  border: 1px solid #334155;
+  color: #f8fafc;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.map-ctrl-btn:hover {
+  background-color: #1e293b;
+}
+
+.map-route-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* DTC Fault Cards */
+.dtc-item {
+  border: 1px solid #263447;
+  background-color: #0b131e;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+.dtc-item.crit {
+  border-color: #991b1b;
+  background-color: #1c1014;
+}
+
+.dtc-item.warn {
+  border-color: #92400e;
+  background-color: #1c170f;
+}
+
+.dtc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.dtc-code {
+  font-family: "Consolas", "Menlo", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-left: 10px;
+}
+
+.dtc-desc {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin: 4px 0;
+}
+
+.dtc-advice {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 4px 0 0 0;
+}
+
+/* Music Player */
+.player-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.player-art {
+  width: 112px;
+  height: 112px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1e293b 0%, #3b1d0c 60%, #0f172a 100%);
+  border: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+.player-meta {
+  flex: 1;
+  min-width: 180px;
+}
+
+.player-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.player-artist {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0 0 12px 0;
+}
+
+.transport-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+.transport-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #16202e;
+  border: 1px solid #263447;
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8px;
+}
+
+.transport-btn.play-main {
+  width: 62px;
+  height: 62px;
+  background-color: #f97316;
+  border-color: #f97316;
+  color: #0b121b;
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-bottom: 1px solid #16202e;
+  cursor: pointer;
+  width: 100%;
+  text-align: right;
+}
+
+.track-row:hover {
+  background-color: #131d2b;
+}
+
+.track-row.active {
+  background-color: #1f1712;
+  border-bottom-color: #7c2d12;
+}
+
+/* KV Metric Row */
+.kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #16202e;
+  font-size: 13px;
+}
+
+.kv-row:last-child {
+  border-bottom: 0;
+}
+
+.kv-label {
+  color: #94a3b8;
+}
+
+.kv-val {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+/* Summary KPI Strip */
+.kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -5px 0 10px 0;
+}
+
+.kpi-cell {
+  width: 25%;
+  padding: 5px;
+}
+
+.kpi-box {
+  background-color: #0b131e;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.kpi-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f8fafc;
+  font-family: "Consolas", "Menlo", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Threshold Row */
+.threshold-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #16202e;
+}
+
+.threshold-item:last-child {
+  border-bottom: 0;
+}
+
+.threshold-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #16202e;
+  border: 1px solid #f97316;
+  color: #f8fafc;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 80;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Connect Mode Card */
+.conn-card {
+  background-color: #0b131e;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.conn-card.active {
+  border-color: #f97316;
+  background-color: #161411;
+}
+
+.conn-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+}
+
+.conn-card-text {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0 0 12px 0;
+  line-height: 1.55;
+}
+
+/* Responsive Breakpoints Tuned for AC8227L (1024x600 / 800x480) & Phones */
+@media screen and (max-width: 1120px) {
+  .topbar {
+    height: 48px;
+    padding: 0 10px;
+  }
+  .brand-title {
+    font-size: 16px;
+    margin-left: 10px;
+  }
+  .nav-tab {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .main-content {
+    padding: 8px 10px 76px 10px;
+  }
+  .gauge-card {
+    padding: 9px 7px 8px 7px;
+    border-radius: 13px;
+  }
+  .gauge-title {
+    font-size: 12.5px;
+  }
+  .gauge-value {
+    font-size: 22px;
+  }
+  .gauge-dial-wrap {
+    max-width: 168px;
+  }
+  .digital-value {
+    font-size: 24px;
+  }
+}
+
+@media screen and (max-width: 820px) {
+  .split-col-8,
+  .split-col-4,
+  .split-col-6 {
+    width: 100%;
+  }
+  .map-box {
+    height: 300px;
+  }
+  .kpi-cell {
+    width: 50%;
+  }
+}
+
+@media screen and (max-width: 720px) and (orientation: portrait) {
+  .gauge-cell,
+  .digital-cell {
+    width: 50%;
+  }
+}
+
+@media screen and (max-height: 620px) and (orientation: landscape) {
+  /* Extra compact vertical spacing for 1024x600 head units so Row 1 gauges sit cleanly above the fold */
+  .topbar {
+    height: 44px;
+  }
+  .toolbar-panel {
+    padding: 7px 10px;
+    margin-bottom: 8px;
+  }
+  .ctrl-btn {
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .mode-btn {
+    min-height: 28px;
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+  .gauge-dial-wrap {
+    max-width: 152px;
+  }
+  .gauge-value {
+    font-size: 20px;
+  }
+}
+
+/* Draggable Floating Music & Live Equalizer Overlay (visible across ALL tabs) */
+.floating-music {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 8px 0 10px;
+  border-radius: 24px;
+  background-color: rgba(12, 19, 29, 0.96);
+  border: 1px solid #7c421e;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  max-width: 94vw;
+  direction: rtl;
+  user-select: none;
+}
+
+.floating-music.playing {
+  border-color: #f97316;
+  box-shadow: 0 8px 26px rgba(249, 115, 22, 0.28);
+}
+
+.floating-drag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 36px;
+  color: #64748b;
+  cursor: move;
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.floating-name-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  margin-left: 8px;
+}
+
+.floating-pill-name {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fde8d3;
+  padding: 3px 11px;
+  border-radius: 14px;
+  border: 1px solid #a855f7;
+  background-color: #191322;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 128px;
+}
+
+.floating-pill-name.glow {
+  border-color: #e879f9;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(232, 121, 249, 0.55);
+}
+
+.floating-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  height: 26px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.floating-eq-bar {
+  display: inline-block;
+  width: 3px;
+  margin: 0 1.5px;
+  border-radius: 2px;
+  transition: height 0.05s linear;
+}
+
+/* Bouncing Letter Equalizer: ع ل ی  ع ق ی ل ی */
+.eq-letters-btn {
+  display: inline-flex;
+  align-items: flex-end;
+  height: 46px;
+  padding: 2px 6px 2px 6px;
+  margin: 0 4px;
+  direction: rtl;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.eq-letter-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 14px;
+  margin: 0 1px;
+  height: 42px;
+}
+
+.eq-letter-col.word-gap {
+  margin-left: 8px;
+}
+
+.eq-letter-char {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fde8d3;
+  margin-bottom: 2px;
+  transition: color 0.1s ease, text-shadow 0.1s ease;
+}
+
+.eq-letter-char.glow {
+  color: #ffffff;
+}
+
+.eq-letter-bar {
+  display: block;
+  width: 7px;
+  border-radius: 3px;
+  transition: height 0.05s linear;
+}
+
+.floating-ctl {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #182332;
+  border: 1px solid #2b3a4f;
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.floating-ctl:hover {
+  background-color: #223247;
+}
+
+.floating-ctl.active {
+  background-color: #f97316;
+  border-color: #f97316;
+  color: #0b121b;
+}
+
+/* Embedded in-app map iframe */
+.map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background-color: #0b131e;
+}
+
+.map-empty-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(8, 14, 22, 0.86);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  z-index: 8;
+}
+
+/* Visually-hidden file input (better Android WebView compatibility than display:none) */
+.sr-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+label.ctrl-btn {
+  cursor: pointer;
+}
+
+.track-delete-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  background-color: transparent;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.track-delete-btn:hover {
+  color: #f87171;
+  background-color: #2b1114;
+}
+
+@media screen and (max-width: 560px) {
+  .floating-music {
+    left: 8px !important;
+    right: auto;
+    height: 44px;
+    padding: 0 6px;
+  }
+  .floating-pill-name {
+    max-width: 92px;
+    font-size: 11.5px;
+    padding: 2px 8px;
+  }
+  .floating-eq-bar {
+    width: 2.5px;
+    margin: 0 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar.playing {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+  .nav-tab,
+  .ctrl-btn,
+  .bar-fill {
+    transition: none;
+  }
+}
+
